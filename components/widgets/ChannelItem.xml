@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+  Linha de canal (MarkupGrid de 1 coluna): logo, nome, grupo e programação.
+  Sem programação (now/next nulos) a área da direita fica vazia.
+  Logos SVG não são suportados pela Roku: nesse caso aparecem as iniciais.
+-->
+<component name="ChannelItem" extends="Group">
+    <interface>
+        <field id="itemContent" type="node" onChange="onContent" />
+        <field id="width" type="float" onChange="onSize" />
+        <field id="height" type="float" onChange="onSize" />
+        <field id="focusPercent" type="float" onChange="onFocus" />
+        <field id="gridHasFocus" type="boolean" onChange="onFocus" />
+    </interface>
+
+    <script type="text/brightscript" uri="pkg:/components/widgets/ChannelItem.brs" />
+
+    <children>
+        <Rectangle id="bg" color="0x1A1A1AFF" />
+        <Rectangle id="focusBar" width="6" color="0xE50914FF" opacity="0" />
+        <Rectangle id="logoBg" translation="[20, 10]" width="160" height="90" color="0x2A2A2AFF" />
+        <Label id="initials" translation="[20, 10]" width="160" height="90" horizAlign="center" vertAlign="center" color="0x9A9A9AFF">
+            <Font role="font" uri="font:BoldSystemFontFile" size="34" />
+        </Label>
+        <Poster id="logo" translation="[28, 14]" width="144" height="82" loadWidth="144" loadHeight="82" loadDisplayMode="scaleToFit" />
+        <Label id="nameLabel" translation="[204, 16]" width="560" color="0xFFFFFFFF">
+            <Font role="font" uri="font:BoldSystemFontFile" size="30" />
+        </Label>
+        <Label id="groupLabel" translation="[204, 60]" width="560" color="0x8C8C8CFF">
+            <Font role="font" uri="font:SystemFontFile" size="22" />
+        </Label>
+        <Label id="nowLabel" translation="[790, 18]" color="0xFFFFFFFF">
+            <Font role="font" uri="font:SystemFontFile" size="24" />
+        </Label>
+        <Label id="nextLabel" translation="[790, 60]" color="0x9A9A9AFF">
+            <Font role="font" uri="font:SystemFontFile" size="22" />
+        </Label>
+    </children>
+</component>

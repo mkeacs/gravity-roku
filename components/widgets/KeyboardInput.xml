@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+  Teclado na tela com caixa de texto. Usa DynamicKeyboard (Roku OS 10+)
+  e cai para o Keyboard clássico em aparelhos antigos.
+  Teclas não tratadas pelo teclado (ex.: "down" na última linha) sobem
+  para o componente pai.
+-->
+<component name="KeyboardInput" extends="Group">
+    <interface>
+        <field id="text" type="string" onChange="onTextSet" />
+        <field id="secure" type="boolean" value="false" onChange="onSecure" />
+        <field id="hint" type="string" onChange="onHint" />
+        <field id="kbWidth" type="float" />
+        <field id="kbHeight" type="float" />
+    </interface>
+
+    <script type="text/brightscript" uri="pkg:/components/widgets/KeyboardInput.brs" />
+</component>

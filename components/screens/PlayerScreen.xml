@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+  Player de vídeo (MP4 progressivo com Range).
+  params: { id, seriesTitle?, startOver? }
+-->
+<component name="PlayerScreen" extends="BaseScreen">
+    <script type="text/brightscript" uri="pkg:/components/screens/PlayerScreen.brs" />
+    <script type="text/brightscript" uri="pkg:/components/lib/Utils.brs" />
+    <script type="text/brightscript" uri="pkg:/components/lib/Storage.brs" />
+    <script type="text/brightscript" uri="pkg:/components/lib/Ui.brs" />
+
+    <children>
+        <Rectangle width="1920" height="1080" color="0x000000FF" />
+        <Video id="video" width="1920" height="1080" />
+
+        <Group id="hint" visible="false">
+            <Rectangle width="560" height="60" translation="[1300, 50]" color="0x000000B3" />
+            <Label text="Seta para cima: áudio e legendas" translation="[1300, 50]" width="560" height="60" horizAlign="center" vertAlign="center" color="0xFFFFFFFF">
+                <Font role="font" uri="font:SystemFontFile" size="26" />
+            </Label>
+        </Group>
+
+        <TrackMenu id="trackMenu" />
+        <NextEpisodeOverlay id="nextOverlay" />
+        <LoadingIndicator id="loading" visible="false" />
+        <ErrorView id="errorView" visible="false" secondaryText="Voltar" secondaryAction="back" />
+
+        <Timer id="saveTimer" duration="10" repeat="true" />
+        <Timer id="pingTimer" duration="30" repeat="true" />
+        <Timer id="hintTimer" duration="5" repeat="false" />
+    </children>
+</component>

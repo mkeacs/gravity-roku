@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Configurações: trocar servidor, trocar usuário (logout). -->
+<component name="SettingsScreen" extends="BaseScreen">
+    <script type="text/brightscript" uri="pkg:/components/screens/SettingsScreen.brs" />
+    <script type="text/brightscript" uri="pkg:/components/lib/Utils.brs" />
+    <script type="text/brightscript" uri="pkg:/components/lib/Storage.brs" />
+    <script type="text/brightscript" uri="pkg:/components/lib/Ui.brs" />
+
+    <children>
+        <Rectangle width="1920" height="1080" color="0x0B0B0BFF" />
+        <Label text="GRAVITY" translation="[80, 50]" color="0xE50914FF">
+            <Font role="font" uri="font:BoldSystemFontFile" size="56" />
+        </Label>
+        <Label text="Configurações" translation="[160, 170]" color="0xFFFFFFFF">
+            <Font role="font" uri="font:BoldSystemFontFile" size="60" />
+        </Label>
+
+        <Label text="SERVIDOR" translation="[160, 290]" color="0x8C8C8CFF">
+            <Font role="font" uri="font:BoldSystemFontFile" size="24" />
+        </Label>
+        <Label id="serverValue" translation="[160, 325]" width="1000" color="0xFFFFFFFF">
+            <Font role="font" uri="font:SystemFontFile" size="32" />
+        </Label>
+        <Label text="USUÁRIO" translation="[160, 400]" color="0x8C8C8CFF">
+            <Font role="font" uri="font:BoldSystemFontFile" size="24" />
+        </Label>
+        <Label id="userValue" translation="[160, 435]" width="1000" color="0xFFFFFFFF">
+            <Font role="font" uri="font:SystemFontFile" size="32" />
+        </Label>
+
+        <ActionButton id="serverBtn" text="Trocar servidor" width="520" translation="[160, 540]" />
+        <ActionButton id="userBtn" text="Trocar usuário (sair)" width="520" translation="[160, 632]" />
+        <ActionButton id="backBtn" text="Voltar" width="520" translation="[160, 724]" />
+
+        <Label id="version" translation="[160, 960]" color="0x5C5C5CFF">
+            <Font role="font" uri="font:SystemFontFile" size="24" />
+        </Label>
+
+        <LoadingIndicator id="loading" visible="false" />
+    </children>
+</component>

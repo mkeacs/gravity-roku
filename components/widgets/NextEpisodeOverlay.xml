@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+  Contagem regressiva para o próximo episódio.
+  start({ title, seconds }) ; "result" = "play" | "cancel"
+-->
+<component name="NextEpisodeOverlay" extends="Group">
+    <interface>
+        <field id="result" type="string" alwaysNotify="true" />
+        <function name="start" />
+        <function name="cancelCountdown" />
+    </interface>
+
+    <script type="text/brightscript" uri="pkg:/components/widgets/NextEpisodeOverlay.brs" />
+    <script type="text/brightscript" uri="pkg:/components/lib/Utils.brs" />
+
+    <children>
+        <Rectangle width="1920" height="1080" color="0x000000B3" />
+        <Label text="PRÓXIMO EPISÓDIO" translation="[160, 560]" color="0xE50914FF">
+            <Font role="font" uri="font:BoldSystemFontFile" size="30" />
+        </Label>
+        <Label id="titleLabel" translation="[160, 605]" width="1600" wrap="true" maxLines="2" color="0xFFFFFFFF">
+            <Font role="font" uri="font:BoldSystemFontFile" size="52" />
+        </Label>
+        <Label id="countLabel" translation="[160, 740]" color="0xD0D0D0FF">
+            <Font role="font" uri="font:SystemFontFile" size="32" />
+        </Label>
+        <ActionButton id="playBtn" text="Assistir agora" iconUri="pkg:/images/play.png" variant="primary" width="380" translation="[160, 810]" />
+        <ActionButton id="cancelBtn" text="Cancelar" width="300" translation="[564, 810]" />
+        <Timer id="tick" duration="1" repeat="true" />
+    </children>
+</component>

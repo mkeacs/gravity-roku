@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+  Endereço do servidor. Testa com auth.me (formato tRPC) antes de salvar.
+  params.canCancel = true quando aberta a partir das Configurações.
+-->
+<component name="ServerScreen" extends="BaseScreen">
+    <script type="text/brightscript" uri="pkg:/components/screens/ServerScreen.brs" />
+    <script type="text/brightscript" uri="pkg:/components/lib/Utils.brs" />
+    <script type="text/brightscript" uri="pkg:/components/lib/Storage.brs" />
+    <script type="text/brightscript" uri="pkg:/components/lib/Ui.brs" />
+
+    <children>
+        <Rectangle width="1920" height="1080" color="0x0B0B0BFF" />
+        <Label text="GRAVITY" translation="[80, 50]" color="0xE50914FF">
+            <Font role="font" uri="font:BoldSystemFontFile" size="56" />
+        </Label>
+        <Label text="Endereço do servidor" translation="[0, 60]" width="1920" horizAlign="center" color="0xFFFFFFFF">
+            <Font role="font" uri="font:BoldSystemFontFile" size="44" />
+        </Label>
+        <Label id="hint" text="Digite o endereço do seu servidor Gravity, por exemplo: http://192.168.0.10:3000" translation="[160, 125]" width="1600" horizAlign="center" color="0xB3B3B3FF">
+            <Font role="font" uri="font:SystemFontFile" size="28" />
+        </Label>
+
+        <KeyboardInput id="kbInput" />
+
+        <ActionButton id="connectBtn" text="Conectar" variant="primary" width="340" />
+        <ActionButton id="cancelBtn" text="Cancelar" width="340" visible="false" />
+
+        <Label id="status" translation="[160, 1000]" width="1600" horizAlign="center" wrap="true" maxLines="2" color="0xB3B3B3FF">
+            <Font role="font" uri="font:SystemFontFile" size="28" />
+        </Label>
+
+        <LoadingIndicator id="loading" visible="false" />
+    </children>
+</component>

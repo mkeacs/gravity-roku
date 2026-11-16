@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Linha de episódio (MarkupGrid de 1 coluna): miniatura, número, título, duração, sinopse e progresso. -->
+<component name="EpisodeItem" extends="Group">
+    <interface>
+        <field id="itemContent" type="node" onChange="onContent" />
+        <field id="width" type="float" onChange="onSize" />
+        <field id="height" type="float" onChange="onSize" />
+        <field id="focusPercent" type="float" onChange="onFocus" />
+        <field id="gridHasFocus" type="boolean" onChange="onFocus" />
+    </interface>
+
+    <script type="text/brightscript" uri="pkg:/components/widgets/EpisodeItem.brs" />
+
+    <children>
+        <Rectangle id="bg" color="0x1A1A1AFF" />
+        <Rectangle id="focusBar" width="6" color="0xE50914FF" opacity="0" />
+        <Rectangle id="thumbBg" translation="[20, 12]" width="294" height="166" color="0x2A2A2AFF" />
+        <Poster id="thumb" translation="[20, 12]" width="294" height="166" loadWidth="294" loadHeight="166" loadDisplayMode="scaleToZoom" />
+        <Rectangle id="progressBg" translation="[20, 172]" width="294" height="6" color="0x555555E6" visible="false" />
+        <Rectangle id="progressFill" translation="[20, 172]" height="6" color="0xE50914FF" visible="false" />
+
+        <Label id="titleLabel" translation="[344, 16]" width="1100" color="0xFFFFFFFF">
+            <Font role="font" uri="font:BoldSystemFontFile" size="30" />
+        </Label>
+        <Label id="durationLabel" horizAlign="right" color="0xB3B3B3FF">
+            <Font role="font" uri="font:SystemFontFile" size="26" />
+        </Label>
+        <Label id="statusLabel" color="0x46D369FF">
+            <Font role="font" uri="font:BoldSystemFontFile" size="20" />
+        </Label>
+        <Label id="overviewLabel" translation="[344, 62]" wrap="true" maxLines="3" lineSpacing="2" color="0xB3B3B3FF">
+            <Font role="font" uri="font:SystemFontFile" size="24" />
+        </Label>
+    </children>
+</component>

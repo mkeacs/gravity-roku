@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+  Item das fileiras (RowList) e grades.
+  itemKind = media   : pôster 2:3 com selo de resolução, nota, episódios e progresso
+  itemKind = channel : cartão com logo e nome do canal
+  itemKind = loading : cartão vazio (carregando)
+  Sem posterUrl (~3%): mostra o título sobre um cartão cinza.
+-->
+<component name="PosterItem" extends="Group">
+    <interface>
+        <field id="itemContent" type="node" onChange="applyContent" />
+        <field id="width" type="float" onChange="onSize" />
+        <field id="height" type="float" onChange="onSize" />
+        <field id="focusPercent" type="float" onChange="onFocus" />
+        <field id="itemHasFocus" type="boolean" onChange="onFocus" />
+        <field id="rowListHasFocus" type="boolean" onChange="onFocus" />
+        <field id="gridHasFocus" type="boolean" onChange="onFocus" />
+    </interface>
+
+    <script type="text/brightscript" uri="pkg:/components/widgets/PosterItem.brs" />
+    <script type="text/brightscript" uri="pkg:/components/lib/Utils.brs" />
+
+    <children>
+        <Group id="root">
+            <Rectangle id="frame" color="0xFFFFFFFF" opacity="0" />
+            <Rectangle id="card" color="0x262626FF" />
+            <Label id="placeholder" horizAlign="center" vertAlign="center" wrap="true" maxLines="4" color="0xDDDDDDFF">
+                <Font role="font" uri="font:BoldSystemFontFile" size="26" />
+            </Label>
+            <Poster id="poster" loadDisplayMode="scaleToZoom" />
+            <Poster id="logo" loadDisplayMode="scaleToFit" visible="false" />
+            <Label id="channelName" horizAlign="center" vertAlign="center" color="0xFFFFFFFF" visible="false">
+                <Font role="font" uri="font:BoldSystemFontFile" size="24" />
+            </Label>
+
+            <Group id="resBadge" translation="[8, 8]" visible="false">
+                <Rectangle id="resBg" height="30" color="0x000000C0" />
+                <Label id="resLabel" translation="[8, 0]" height="30" vertAlign="center" color="0xFFFFFFFF">
+                    <Font role="font" uri="font:BoldSystemFontFile" size="18" />
+                </Label>
+            </Group>
+
+            <Group id="ratingBadge" visible="false">
+                <Rectangle id="ratingBg" height="30" color="0x000000C0" />
+                <Poster id="ratingStar" uri="pkg:/images/star.png" width="18" height="18" translation="[7, 6]" />
+                <Label id="ratingLabel" translation="[30, 0]" height="30" vertAlign="center" color="0xFFFFFFFF">
+                    <Font role="font" uri="font:BoldSystemFontFile" size="18" />
+                </Label>
+            </Group>
+
+            <Group id="epBadge" visible="false">
+                <Rectangle id="epBg" height="30" color="0xE50914E6" />
+                <Label id="epLabel" translation="[8, 0]" height="30" vertAlign="center" color="0xFFFFFFFF">
+                    <Font role="font" uri="font:BoldSystemFontFile" size="18" />
+                </Label>
+            </Group>
+
+            <Rectangle id="progressBg" height="8" color="0x555555E6" visible="false" />
+            <Rectangle id="progressFill" height="8" color="0xE50914FF" visible="false" />
+        </Group>
+
+        <Label id="titleLabel" horizAlign="left" color="0xFFFFFFFF" opacity="0">
+            <Font role="font" uri="font:SystemFontFile" size="24" />
+        </Label>
+    </children>
+</component>

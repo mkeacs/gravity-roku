@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+  Menu de áudio e legendas do player (painel à direita).
+  open({ audio: [nomes], audioIndex, subtitles: [nomes], subtitleIndex })
+  "selection": { kind: "audio" | "subtitle", index }   (legenda: -1 = desligada)
+  "closed": disparado ao fechar.
+-->
+<component name="TrackMenu" extends="Group">
+    <interface>
+        <field id="selection" type="assocarray" alwaysNotify="true" />
+        <field id="closed" type="boolean" alwaysNotify="true" />
+        <function name="open" />
+    </interface>
+
+    <script type="text/brightscript" uri="pkg:/components/widgets/TrackMenu.brs" />
+    <script type="text/brightscript" uri="pkg:/components/lib/Utils.brs" />
+
+    <children>
+        <Rectangle id="panel" translation="[1020, 0]" width="900" height="1080" color="0x141414F2" />
+        <Label text="Áudio" translation="[1080, 120]" color="0xFFFFFFFF">
+            <Font role="font" uri="font:BoldSystemFontFile" size="36" />
+        </Label>
+        <Label text="Legendas" translation="[1500, 120]" color="0xFFFFFFFF">
+            <Font role="font" uri="font:BoldSystemFontFile" size="36" />
+        </Label>
+        <LabelList id="audioList" translation="[1080, 190]" itemSize="[380, 64]" numRows="12"
+            color="0xB3B3B3FF" focusedColor="0x000000FF" focusBitmapBlendColor="0xFFFFFFFF">
+            <Font role="font" uri="font:SystemFontFile" size="28" />
+            <Font role="focusedFont" uri="font:BoldSystemFontFile" size="28" />
+        </LabelList>
+        <LabelList id="subtitleList" translation="[1500, 190]" itemSize="[380, 64]" numRows="12"
+            color="0xB3B3B3FF" focusedColor="0x000000FF" focusBitmapBlendColor="0xFFFFFFFF">
+            <Font role="font" uri="font:SystemFontFile" size="28" />
+            <Font role="focusedFont" uri="font:BoldSystemFontFile" size="28" />
+        </LabelList>
+        <Label text="OK seleciona  •  Voltar fecha" translation="[1080, 1000]" color="0x808080FF">
+            <Font role="font" uri="font:SystemFontFile" size="24" />
+        </Label>
+    </children>
+</component>

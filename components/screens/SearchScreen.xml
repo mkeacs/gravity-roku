@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+  Busca: teclado à esquerda, resultados em fileiras (Filmes, Séries, Novelas).
+  Busca 400 ms após a última tecla, com no mínimo 2 caracteres, em um único lote tRPC.
+-->
+<component name="SearchScreen" extends="BaseScreen">
+    <script type="text/brightscript" uri="pkg:/components/screens/SearchScreen.brs" />
+    <script type="text/brightscript" uri="pkg:/components/lib/Utils.brs" />
+    <script type="text/brightscript" uri="pkg:/components/lib/Ui.brs" />
+    <script type="text/brightscript" uri="pkg:/components/lib/Content.brs" />
+
+    <children>
+        <Rectangle width="1920" height="1080" color="0x0B0B0BFF" />
+        <Label text="GRAVITY" translation="[60, 46]" color="0xE50914FF">
+            <Font role="font" uri="font:BoldSystemFontFile" size="44" />
+        </Label>
+        <Label text="Busca" translation="[60, 100]" color="0xFFFFFFFF">
+            <Font role="font" uri="font:BoldSystemFontFile" size="48" />
+        </Label>
+
+        <Group id="kbHolder" translation="[60, 180]" />
+        <Label id="kbHint" translation="[60, 760]" width="470" wrap="true" color="0x6C6C6CFF"
+            text="Digite pelo menos 2 letras. Direita: ir para os resultados.">
+            <Font role="font" uri="font:SystemFontFile" size="22" />
+        </Label>
+
+        <RowList id="results"
+            translation="[600, 150]"
+            clippingRect="[-30, -20, 1340, 950]"
+            itemComponentName="PosterItem"
+            numRows="3"
+            itemSize="[1300, 300]"
+            rowItemSize="[[150, 225]]"
+            rowItemSpacing="[[20, 0]]"
+            itemSpacing="[0, 8]"
+            showRowLabel="[true]"
+            rowLabelOffset="[[0, 12]]"
+            rowLabelColor="0xE5E5E5FF"
+            rowFocusAnimationStyle="floatingFocus"
+            vertFocusAnimationStyle="fixedFocus"
+            drawFocusFeedback="false">
+            <Font role="rowLabelFont" uri="font:BoldSystemFontFile" size="30" />
+        </RowList>
+
+        <Label id="status" translation="[600, 470]" width="1260" horizAlign="center" wrap="true" color="0x8C8C8CFF"
+            text="Busque filmes, séries e novelas pelo título.">
+            <Font role="font" uri="font:SystemFontFile" size="32" />
+        </Label>
+
+        <Timer id="debounce" duration="0.4" repeat="false" />
+    </children>
+</component>

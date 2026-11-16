@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Abertura: valida servidor e sessão (auth.me) e decide a próxima tela. -->
+<component name="BootScreen" extends="BaseScreen">
+    <script type="text/brightscript" uri="pkg:/components/screens/BootScreen.brs" />
+    <script type="text/brightscript" uri="pkg:/components/lib/Utils.brs" />
+    <script type="text/brightscript" uri="pkg:/components/lib/Storage.brs" />
+    <script type="text/brightscript" uri="pkg:/components/lib/Ui.brs" />
+
+    <children>
+        <Rectangle width="1920" height="1080" color="0x0B0B0BFF" />
+        <Label id="logo" text="GRAVITY" translation="[0, 300]" width="1920" horizAlign="center" color="0xE50914FF">
+            <Font role="font" uri="font:BoldSystemFontFile" size="110" />
+        </Label>
+        <LoadingIndicator id="loading" />
+        <ErrorView id="errorView" visible="false" />
+    </children>
+</component>

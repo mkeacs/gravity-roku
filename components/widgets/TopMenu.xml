@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+  Menu horizontal superior. items = [{id, title}]
+  "selected" recebe o id escolhido (OK).
+-->
+<component name="TopMenu" extends="Group">
+    <interface>
+        <field id="items" type="array" onChange="build" />
+        <field id="activeId" type="string" onChange="refresh" />
+        <field id="selected" type="string" alwaysNotify="true" />
+        <field id="focusedId" type="string" />
+    </interface>
+
+    <script type="text/brightscript" uri="pkg:/components/widgets/TopMenu.brs" />
+    <script type="text/brightscript" uri="pkg:/components/lib/Utils.brs" />
+    <script type="text/brightscript" uri="pkg:/components/lib/Ui.brs" />
+
+    <children>
+        <Group id="labels" />
+        <Rectangle id="underline" height="4" color="0xE50914FF" />
+    </children>
+</component>

@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+  Detalhes do filme. params.item = MediaItem (precisa de id; categoryId opcional).
+  Um lote tRPC: getById + getProgress (+ videos.list da categoria).
+-->
+<component name="MovieDetailsScreen" extends="BaseScreen">
+    <script type="text/brightscript" uri="pkg:/components/screens/MovieDetailsScreen.brs" />
+    <script type="text/brightscript" uri="pkg:/components/lib/Utils.brs" />
+    <script type="text/brightscript" uri="pkg:/components/lib/Ui.brs" />
+    <script type="text/brightscript" uri="pkg:/components/lib/Content.brs" />
+
+    <children>
+        <Rectangle width="1920" height="1080" color="0x0B0B0BFF" />
+        <Poster id="backdrop" width="1920" height="1080" loadWidth="1280" loadHeight="720" loadDisplayMode="scaleToZoom" />
+        <Poster uri="pkg:/images/gradient_left.png" width="1500" height="1080" />
+        <Poster uri="pkg:/images/gradient_bottom.png" width="1920" height="700" translation="[0, 380]" />
+        <Rectangle id="dim" width="1920" height="1080" color="0x0B0B0BFF" opacity="0.25" />
+
+        <Group id="body">
+            <Label id="kindLabel" text="FILME" translation="[100, 110]" color="0xE50914FF">
+                <Font role="font" uri="font:BoldSystemFontFile" size="28" />
+            </Label>
+            <Label id="titleLabel" translation="[100, 150]" width="1250" wrap="true" maxLines="2" color="0xFFFFFFFF">
+                <Font role="font" uri="font:BoldSystemFontFile" size="64" />
+            </Label>
+            <Label id="originalLabel" width="1250" color="0xA0A0A0FF">
+                <Font role="font" uri="font:SystemFontFile" size="28" />
+            </Label>
+            <Group id="meta">
+                <Poster id="star" uri="pkg:/images/star.png" width="28" height="28" translation="[0, 4]" />
+                <Label id="ratingLabel" translation="[38, 0]" color="0xFFFFFFFF">
+                    <Font role="font" uri="font:BoldSystemFontFile" size="30" />
+                </Label>
+                <Label id="metaLabel" color="0xD0D0D0FF">
+                    <Font role="font" uri="font:SystemFontFile" size="30" />
+                </Label>
+            </Group>
+            <Label id="genresLabel" width="1250" color="0xD0D0D0FF">
+                <Font role="font" uri="font:SystemFontFile" size="28" />
+            </Label>
+            <Label id="overviewLabel" width="1150" wrap="true" maxLines="4" lineSpacing="4" color="0xE0E0E0FF">
+                <Font role="font" uri="font:SystemFontFile" size="30" />
+            </Label>
+            <Label id="infoLabel" width="1250" wrap="true" maxLines="3" lineSpacing="6" color="0xA0A0A0FF">
+                <Font role="font" uri="font:SystemFontFile" size="26" />
+            </Label>
+
+            <Group id="buttons">
+                <ActionButton id="playBtn" text="Assistir" iconUri="pkg:/images/play.png" variant="primary" autoWidth="true" height="76" />
+                <ActionButton id="restartBtn" text="Começar do início" autoWidth="true" height="76" visible="false" />
+            </Group>
+
+            <Group id="castSection" visible="false">
+                <Label text="Elenco" color="0xFFFFFFFF">
+                    <Font role="font" uri="font:BoldSystemFontFile" size="32" />
+                </Label>
+                <Group id="castGroup" translation="[0, 52]" />
+            </Group>
+
+            <RowList id="related"
+                itemComponentName="PosterItem"
+                numRows="1"
+                itemSize="[1760, 400]"
+                rowItemSize="[[180, 270]]"
+                rowItemSpacing="[[22, 0]]"
+                showRowLabel="[true]"
+                rowLabelOffset="[[0, 14]]"
+                rowLabelColor="0xFFFFFFFF"
+                rowFocusAnimationStyle="floatingFocus"
+                drawFocusFeedback="false"
+                visible="false">
+                <Font role="rowLabelFont" uri="font:BoldSystemFontFile" size="32" />
+            </RowList>
+        </Group>
+
+        <LoadingIndicator id="loading" visible="false" />
+        <ErrorView id="errorView" visible="false" />
+
+        <Animation id="scrollAnim" duration="0.3" easeFunction="outCubic">
+            <Vector2DFieldInterpolator id="scrollInterp" key="[0.0, 1.0]" keyValue="[[0, 0], [0, 0]]" fieldToInterp="body.translation" />
+        </Animation>
+    </children>
+</component>

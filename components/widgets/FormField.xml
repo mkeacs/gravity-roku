@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Campo de formulário focável (abre o teclado ao pressionar OK). -->
+<component name="FormField" extends="Group">
+    <interface>
+        <field id="caption" type="string" onChange="render" />
+        <field id="value" type="string" onChange="render" />
+        <field id="placeholder" type="string" onChange="render" />
+        <field id="secure" type="boolean" value="false" onChange="render" />
+        <field id="width" type="float" value="600" onChange="render" />
+        <field id="selected" type="boolean" alwaysNotify="true" />
+    </interface>
+
+    <script type="text/brightscript" uri="pkg:/components/widgets/FormField.brs" />
+
+    <children>
+        <Label id="captionLabel" color="0xB3B3B3FF" translation="[0, 0]">
+            <Font role="font" uri="font:SystemFontFile" size="26" />
+        </Label>
+        <Rectangle id="border" translation="[0, 40]" height="80" color="0x333333FF" />
+        <Rectangle id="box" translation="[3, 43]" height="74" color="0x222222FF" />
+        <Label id="valueLabel" translation="[24, 40]" height="80" vertAlign="center" color="0xFFFFFFFF">
+            <Font role="font" uri="font:SystemFontFile" size="32" />
+        </Label>
+    </children>
+</component>

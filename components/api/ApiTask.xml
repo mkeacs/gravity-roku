@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+  ApiTask: executa UMA operação do ApiClient em thread separada.
+  Uso (ver lib/Ui.brs -> Api_run):
+    task.request = { op: "home.featured", params: {} }
+    task.observeField("response", "callback")
+    task.control = "RUN"
+-->
+<component name="ApiTask" extends="Task">
+    <interface>
+        <field id="request" type="assocarray" />
+        <field id="context" type="assocarray" />
+        <field id="response" type="assocarray" />
+    </interface>
+
+    <script type="text/brightscript" uri="pkg:/components/api/ApiTask.brs" />
+    <script type="text/brightscript" uri="pkg:/components/lib/Utils.brs" />
+    <script type="text/brightscript" uri="pkg:/components/lib/Storage.brs" />
+    <script type="text/brightscript" uri="pkg:/components/api/Http.brs" />
+    <script type="text/brightscript" uri="pkg:/components/api/ApiClient.brs" />
+    <script type="text/brightscript" uri="pkg:/components/api/GravityAdapter.brs" />
+    <script type="text/brightscript" uri="pkg:/components/api/GravityPlayback.brs" />
+    <script type="text/brightscript" uri="pkg:/components/api/GravityLive.brs" />
+</component>

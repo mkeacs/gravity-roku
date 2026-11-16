@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Indicador de carregamento em tela cheia (spinner + texto). -->
+<component name="LoadingIndicator" extends="Group">
+    <interface>
+        <field id="text" type="string" alias="label.text" />
+    </interface>
+
+    <script type="text/brightscript" uri="pkg:/components/widgets/LoadingIndicator.brs" />
+
+    <children>
+        <BusySpinner id="spinner" translation="[912, 462]" spinInterval="1.0" />
+        <Label id="label" translation="[160, 580]" width="1600" horizAlign="center" color="0xB3B3B3FF">
+            <Font role="font" uri="font:SystemFontFile" size="28" />
+        </Label>
+    </children>
+</component>

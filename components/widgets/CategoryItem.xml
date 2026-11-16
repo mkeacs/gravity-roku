@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Bloco de categoria (MarkupGrid). -->
+<component name="CategoryItem" extends="Group">
+    <interface>
+        <field id="itemContent" type="node" onChange="onContent" />
+        <field id="width" type="float" onChange="onSize" />
+        <field id="height" type="float" onChange="onSize" />
+        <field id="focusPercent" type="float" onChange="onFocus" />
+        <field id="gridHasFocus" type="boolean" onChange="onFocus" />
+    </interface>
+
+    <script type="text/brightscript" uri="pkg:/components/widgets/CategoryItem.brs" />
+
+    <children>
+        <Group id="root">
+            <Rectangle id="bg" color="0x262626FF" />
+            <Rectangle id="bar" width="8" color="0xE50914FF" />
+            <Label id="label" horizAlign="center" vertAlign="center" wrap="true" maxLines="2" color="0xFFFFFFFF">
+                <Font role="font" uri="font:BoldSystemFontFile" size="32" />
+            </Label>
+        </Group>
+    </children>
+</component>

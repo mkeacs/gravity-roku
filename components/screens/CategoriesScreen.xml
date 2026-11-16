@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Lista de categorias (categories.list). Categorias valem só para filmes. -->
+<component name="CategoriesScreen" extends="BaseScreen">
+    <script type="text/brightscript" uri="pkg:/components/screens/CategoriesScreen.brs" />
+    <script type="text/brightscript" uri="pkg:/components/lib/Utils.brs" />
+    <script type="text/brightscript" uri="pkg:/components/lib/Ui.brs" />
+    <script type="text/brightscript" uri="pkg:/components/lib/Content.brs" />
+
+    <children>
+        <Rectangle width="1920" height="1080" color="0x0B0B0BFF" />
+        <Label text="GRAVITY" translation="[118, 46]" color="0xE50914FF">
+            <Font role="font" uri="font:BoldSystemFontFile" size="44" />
+        </Label>
+        <Label text="Categorias" translation="[118, 100]" color="0xFFFFFFFF">
+            <Font role="font" uri="font:BoldSystemFontFile" size="48" />
+        </Label>
+
+        <MarkupGrid id="grid"
+            translation="[118, 200]"
+            itemComponentName="CategoryItem"
+            numColumns="4"
+            numRows="6"
+            itemSize="[400, 130]"
+            itemSpacing="[28, 28]"
+            vertFocusAnimationStyle="floatingFocus"
+            drawFocusFeedback="false" />
+
+        <Label id="emptyLabel" visible="false" translation="[160, 480]" width="1600" horizAlign="center" color="0xB3B3B3FF"
+            text="Nenhuma categoria cadastrada.">
+            <Font role="font" uri="font:SystemFontFile" size="34" />
+        </Label>
+
+        <LoadingIndicator id="loading" visible="false" />
+        <ErrorView id="errorView" visible="false" />
+    </children>
+</component>

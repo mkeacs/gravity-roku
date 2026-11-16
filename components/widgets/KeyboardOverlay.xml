@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+  Teclado em sobreposição para editar um campo.
+  Abrir: overlay.callFunc("open", { title, text, secure })
+  Resultado no campo "result": { action: "ok" | "cancel", text }
+-->
+<component name="KeyboardOverlay" extends="Group">
+    <interface>
+        <field id="result" type="assocarray" alwaysNotify="true" />
+        <function name="open" />
+    </interface>
+
+    <script type="text/brightscript" uri="pkg:/components/widgets/KeyboardOverlay.brs" />
+    <script type="text/brightscript" uri="pkg:/components/lib/Utils.brs" />
+
+    <children>
+        <Rectangle id="dim" width="1920" height="1080" color="0x000000EE" />
+        <Label id="titleLabel" translation="[0, 90]" width="1920" horizAlign="center" color="0xFFFFFFFF">
+            <Font role="font" uri="font:BoldSystemFontFile" size="44" />
+        </Label>
+        <KeyboardInput id="kbInput" />
+        <ActionButton id="okBtn" text="OK" variant="primary" width="300" />
+        <ActionButton id="cancelBtn" text="Cancelar" width="300" />
+    </children>
+</component>

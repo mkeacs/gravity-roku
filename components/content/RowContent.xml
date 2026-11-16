@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Fileira do RowList com suporte a carregamento sob demanda. -->
+<component name="RowContent" extends="ContentNode">
+    <interface>
+        <field id="sectionId" type="string" />
+        <field id="rowType" type="string" value="poster" />   <!-- poster | channel -->
+        <field id="loadState" type="string" value="loaded" /> <!-- idle | loading | loaded -->
+        <field id="lazyOp" type="string" />
+        <field id="lazyParams" type="assocarray" />
+    </interface>
+</component>

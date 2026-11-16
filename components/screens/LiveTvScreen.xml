@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- TV ao vivo: grupos à esquerda, canais (logo, nome, programação) à direita. -->
+<component name="LiveTvScreen" extends="BaseScreen">
+    <script type="text/brightscript" uri="pkg:/components/screens/LiveTvScreen.brs" />
+    <script type="text/brightscript" uri="pkg:/components/lib/Utils.brs" />
+    <script type="text/brightscript" uri="pkg:/components/lib/Ui.brs" />
+    <script type="text/brightscript" uri="pkg:/components/lib/Content.brs" />
+
+    <children>
+        <Rectangle width="1920" height="1080" color="0x0B0B0BFF" />
+        <Label text="GRAVITY" translation="[80, 46]" color="0xE50914FF">
+            <Font role="font" uri="font:BoldSystemFontFile" size="44" />
+        </Label>
+        <Label text="TV Ao Vivo" translation="[80, 100]" color="0xFFFFFFFF">
+            <Font role="font" uri="font:BoldSystemFontFile" size="48" />
+        </Label>
+
+        <Rectangle translation="[60, 180]" width="440" height="860" color="0x141414FF" />
+        <LabelList id="groups" translation="[70, 190]" itemSize="[420, 64]" numRows="13"
+            color="0xB3B3B3FF" focusedColor="0x000000FF" focusBitmapBlendColor="0xFFFFFFFF">
+            <Font role="font" uri="font:SystemFontFile" size="28" />
+            <Font role="focusedFont" uri="font:BoldSystemFontFile" size="28" />
+        </LabelList>
+
+        <MarkupGrid id="channels"
+            translation="[540, 180]"
+            itemComponentName="ChannelItem"
+            numColumns="1"
+            numRows="7"
+            itemSize="[1320, 110]"
+            itemSpacing="[0, 12]"
+            vertFocusAnimationStyle="floatingFocus"
+            drawFocusFeedback="false" />
+
+        <Label id="hint" text="OK assiste  •  Esquerda: grupos  •  No player, cima/baixo troca de canal" translation="[540, 1040]" color="0x6C6C6CFF">
+            <Font role="font" uri="font:SystemFontFile" size="22" />
+        </Label>
+        <Label id="emptyLabel" visible="false" translation="[540, 480]" width="1320" horizAlign="center" color="0xB3B3B3FF"
+            text="Nenhum canal ativo no servidor.">
+            <Font role="font" uri="font:SystemFontFile" size="34" />
+        </Label>
+
+        <LoadingIndicator id="loading" visible="false" />
+        <ErrorView id="errorView" visible="false" />
+        <Timer id="guideTimer" duration="60" repeat="true" />
+    </children>
+</component>

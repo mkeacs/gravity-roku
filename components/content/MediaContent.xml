@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Item de grade/fileira: filme, série, novela, episódio, canal ou placeholder. -->
+<component name="MediaContent" extends="ContentNode">
+    <interface>
+        <field id="itemKind" type="string" value="media" />   <!-- media | channel | loading | episode | category -->
+        <field id="mediaKind" type="string" />                <!-- movie | series | novela | episode | channel -->
+        <field id="posterUri" type="string" />
+        <field id="backdropUri" type="string" />
+        <field id="logoUri" type="string" />
+        <field id="ratingText" type="string" />
+        <field id="resolutionText" type="string" />
+        <field id="yearText" type="string" />
+        <field id="subtitleText" type="string" />
+        <field id="episodeTotal" type="integer" />
+        <field id="progressPct" type="float" />
+        <field id="overviewText" type="string" />
+        <field id="durationText" type="string" />
+        <field id="numberText" type="string" />
+        <field id="thumbUri" type="string" />
+        <field id="nowText" type="string" />                  <!-- TV: "AGORA ..." -->
+        <field id="nextText" type="string" />                 <!-- TV: "A SEGUIR ..." -->
+        <field id="payload" type="assocarray" />              <!-- modelo interno completo -->
+    </interface>
+</component>

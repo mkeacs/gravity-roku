@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+  Player de TV ao vivo (HLS).
+  params: { channels: [Channel], index }
+  Cima/baixo troca de canal; OK mostra a faixa com logo e nome.
+-->
+<component name="LivePlayerScreen" extends="BaseScreen">
+    <script type="text/brightscript" uri="pkg:/components/screens/LivePlayerScreen.brs" />
+    <script type="text/brightscript" uri="pkg:/components/lib/Utils.brs" />
+    <script type="text/brightscript" uri="pkg:/components/lib/Ui.brs" />
+    <script type="text/brightscript" uri="pkg:/components/lib/Content.brs" />
+
+    <children>
+        <Rectangle width="1920" height="1080" color="0x000000FF" />
+        <Video id="video" width="1920" height="1080" />
+
+        <Group id="banner" visible="false">
+            <Poster uri="pkg:/images/gradient_bottom.png" width="1920" height="360" translation="[0, 720]" />
+            <Rectangle translation="[80, 860]" width="240" height="135" color="0x262626FF" />
+            <Label id="bannerInitials" translation="[80, 860]" width="240" height="135" horizAlign="center" vertAlign="center" color="0x9A9A9AFF">
+                <Font role="font" uri="font:BoldSystemFontFile" size="48" />
+            </Label>
+            <Poster id="bannerLogo" translation="[92, 868]" width="216" height="119" loadWidth="216" loadHeight="119" loadDisplayMode="scaleToFit" />
+            <Label id="liveTag" text="AO VIVO" translation="[360, 856]" color="0xE50914FF">
+                <Font role="font" uri="font:BoldSystemFontFile" size="24" />
+            </Label>
+            <Label id="bannerName" translation="[360, 886]" width="1400" color="0xFFFFFFFF">
+                <Font role="font" uri="font:BoldSystemFontFile" size="46" />
+            </Label>
+            <Label id="bannerInfo" translation="[360, 946]" width="1400" color="0xB3B3B3FF">
+                <Font role="font" uri="font:SystemFontFile" size="26" />
+            </Label>
+            <Label id="bannerNow" translation="[360, 986]" width="720" color="0xFFFFFFFF">
+                <Font role="font" uri="font:SystemFontFile" size="26" />
+            </Label>
+            <Label id="bannerNext" translation="[1100, 986]" width="720" color="0x9A9A9AFF">
+                <Font role="font" uri="font:SystemFontFile" size="26" />
+            </Label>
+        </Group>
+
+        <LoadingIndicator id="loading" visible="false" />
+        <ErrorView id="errorView" visible="false" secondaryText="Voltar" secondaryAction="back" />
+
+        <Timer id="bannerTimer" duration="5" repeat="false" />
+        <Timer id="zapTimer" duration="0.6" repeat="false" />
+        <Timer id="startTimer" duration="20" repeat="false" />
+    </children>
+</component>

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+  Grade paginada (30 por página). params:
+    mode: "movies" | "series" | "novela" | "category"
+    title: título da tela
+    categoryId: (mode = "category")
+  Não existe total: o fim é quando a página vem com menos de 30 itens.
+-->
+<component name="CatalogScreen" extends="BaseScreen">
+    <script type="text/brightscript" uri="pkg:/components/screens/CatalogScreen.brs" />
+    <script type="text/brightscript" uri="pkg:/components/lib/Utils.brs" />
+    <script type="text/brightscript" uri="pkg:/components/lib/Ui.brs" />
+    <script type="text/brightscript" uri="pkg:/components/lib/Content.brs" />
+
+    <children>
+        <Rectangle width="1920" height="1080" color="0x0B0B0BFF" />
+        <Label text="GRAVITY" translation="[118, 46]" color="0xE50914FF">
+            <Font role="font" uri="font:BoldSystemFontFile" size="44" />
+        </Label>
+        <Label id="titleLabel" translation="[118, 100]" color="0xFFFFFFFF">
+            <Font role="font" uri="font:BoldSystemFontFile" size="48" />
+        </Label>
+        <Label id="countLabel" horizAlign="right" translation="[1302, 116]" width="500" color="0x808080FF">
+            <Font role="font" uri="font:SystemFontFile" size="26" />
+        </Label>
+
+        <MarkupGrid id="grid"
+            translation="[118, 190]"
+            itemComponentName="PosterItem"
+            numColumns="7"
+            numRows="3"
+            itemSize="[220, 330]"
+            itemSpacing="[24, 74]"
+            vertFocusAnimationStyle="floatingFocus"
+            drawFocusFeedback="false" />
+
+        <Label id="emptyLabel" visible="false" translation="[160, 480]" width="1600" horizAlign="center" color="0xB3B3B3FF"
+            text="Nenhum título encontrado.">
+            <Font role="font" uri="font:SystemFontFile" size="34" />
+        </Label>
+        <Label id="moreLabel" visible="false" text="Carregando mais..." translation="[118, 1030]" color="0x808080FF">
+            <Font role="font" uri="font:SystemFontFile" size="24" />
+        </Label>
+
+        <LoadingIndicator id="loading" visible="false" />
+        <ErrorView id="errorView" visible="false" />
+    </children>
+</component>

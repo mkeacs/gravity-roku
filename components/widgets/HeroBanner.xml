@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+  Banner de destaques (informações + botões + indicador de páginas).
+  O fundo (backdrop) é desenhado pela HomeScreen a partir de "currentItem".
+  items: [MediaItem]. "action": { name: "play" | "info", item }.
+  Esquerda no botão Assistir = destaque anterior; direita em Mais
+  Informações = próximo destaque. Troca automática a cada 8 s.
+-->
+<component name="HeroBanner" extends="Group">
+    <interface>
+        <field id="items" type="array" onChange="onItems" />
+        <field id="index" type="integer" value="0" />
+        <field id="currentItem" type="assocarray" />
+        <field id="paused" type="boolean" value="false" onChange="onPaused" />
+        <field id="action" type="assocarray" alwaysNotify="true" />
+    </interface>
+
+    <script type="text/brightscript" uri="pkg:/components/widgets/HeroBanner.brs" />
+    <script type="text/brightscript" uri="pkg:/components/lib/Utils.brs" />
+    <script type="text/brightscript" uri="pkg:/components/lib/Ui.brs" />
+
+    <children>
+        <LayoutGroup id="info" translation="[80, 740]" layoutDirection="vert" vertAlignment="bottom" itemSpacings="[6, 18, 18]">
+            <Label id="kindLabel" color="0xE50914FF">
+                <Font role="font" uri="font:BoldSystemFontFile" size="28" />
+            </Label>
+            <Label id="titleLabel" width="1100" wrap="true" maxLines="2" color="0xFFFFFFFF">
+                <Font role="font" uri="font:BoldSystemFontFile" size="76" />
+            </Label>
+            <Group id="meta">
+                <Poster id="star" uri="pkg:/images/star.png" width="28" height="28" translation="[0, 4]" />
+                <Label id="ratingLabel" translation="[38, 0]" color="0xFFFFFFFF">
+                    <Font role="font" uri="font:BoldSystemFontFile" size="30" />
+                </Label>
+                <Label id="metaLabel" color="0xD0D0D0FF">
+                    <Font role="font" uri="font:SystemFontFile" size="30" />
+                </Label>
+            </Group>
+            <Label id="overviewLabel" width="980" wrap="true" maxLines="3" lineSpacing="4" color="0xD0D0D0FF">
+                <Font role="font" uri="font:SystemFontFile" size="30" />
+            </Label>
+        </LayoutGroup>
+
+        <Group id="buttons" translation="[80, 780]">
+            <ActionButton id="playBtn" text="Assistir" iconUri="pkg:/images/play.png" variant="primary" autoWidth="true" height="76" />
+            <ActionButton id="infoBtn" text="Mais Informações" iconUri="pkg:/images/info.png" autoWidth="true" height="76" />
+        </Group>
+
+        <Group id="dots" translation="[84, 890]" />
+
+        <Timer id="rotateTimer" duration="8" repeat="true" />
+    </children>
+</component>

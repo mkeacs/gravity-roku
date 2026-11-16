@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Login por usuário e senha. params.message: aviso opcional (ex.: sessão expirada). -->
+<component name="LoginScreen" extends="BaseScreen">
+    <script type="text/brightscript" uri="pkg:/components/screens/LoginScreen.brs" />
+    <script type="text/brightscript" uri="pkg:/components/lib/Utils.brs" />
+    <script type="text/brightscript" uri="pkg:/components/lib/Storage.brs" />
+    <script type="text/brightscript" uri="pkg:/components/lib/Ui.brs" />
+
+    <children>
+        <Rectangle width="1920" height="1080" color="0x0B0B0BFF" />
+        <Label text="GRAVITY" translation="[80, 50]" color="0xE50914FF">
+            <Font role="font" uri="font:BoldSystemFontFile" size="56" />
+        </Label>
+
+        <Rectangle id="panel" translation="[600, 170]" width="720" height="780" color="0x181818FF" />
+        <Label text="Entrar" translation="[660, 210]" color="0xFFFFFFFF">
+            <Font role="font" uri="font:BoldSystemFontFile" size="52" />
+        </Label>
+        <Label id="serverLabel" translation="[660, 285]" width="600" color="0x8C8C8CFF">
+            <Font role="font" uri="font:SystemFontFile" size="24" />
+        </Label>
+
+        <FormField id="userField" caption="Usuário" placeholder="Digite seu usuário" width="600" translation="[660, 340]" />
+        <FormField id="passField" caption="Senha" placeholder="Digite sua senha" secure="true" width="600" translation="[660, 480]" />
+
+        <ActionButton id="loginBtn" text="Entrar" variant="primary" width="600" height="80" translation="[660, 640]" />
+        <ActionButton id="serverBtn" text="Trocar servidor" width="600" height="64" translation="[660, 740]" />
+
+        <Label id="message" translation="[660, 830]" width="600" height="100" wrap="true" maxLines="3" color="0xFF5A5FFF">
+            <Font role="font" uri="font:SystemFontFile" size="26" />
+        </Label>
+
+        <LoadingIndicator id="loading" visible="false" />
+        <KeyboardOverlay id="keyboard" />
+    </children>
+</component>

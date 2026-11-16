@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+  Tela inicial: fundo do destaque, banner, menu superior e fileiras.
+  Áreas de foco: "menu" | "banner" | "rows".
+-->
+<component name="HomeScreen" extends="BaseScreen">
+    <script type="text/brightscript" uri="pkg:/components/screens/HomeScreen.brs" />
+    <script type="text/brightscript" uri="pkg:/components/lib/Utils.brs" />
+    <script type="text/brightscript" uri="pkg:/components/lib/Storage.brs" />
+    <script type="text/brightscript" uri="pkg:/components/lib/Ui.brs" />
+    <script type="text/brightscript" uri="pkg:/components/lib/Content.brs" />
+
+    <children>
+        <Rectangle width="1920" height="1080" color="0x0B0B0BFF" />
+
+        <!-- Fundo do banner: 2 pôsteres para transição suave. Carregados em no máx. 1920x1080. -->
+        <Poster id="bgA" width="1920" height="1080" loadWidth="1920" loadHeight="1080" loadDisplayMode="scaleToZoom" opacity="0" />
+        <Poster id="bgB" width="1920" height="1080" loadWidth="1920" loadHeight="1080" loadDisplayMode="scaleToZoom" opacity="0" />
+        <Poster uri="pkg:/images/gradient_left.png" width="1400" height="1080" />
+        <Poster uri="pkg:/images/gradient_bottom.png" width="1920" height="560" translation="[0, 520]" />
+        <Poster uri="pkg:/images/gradient_top.png" width="1920" height="220" />
+        <Rectangle id="dim" width="1920" height="1080" color="0x0B0B0BFF" opacity="0" />
+
+        <HeroBanner id="hero" visible="false" />
+
+        <RowList id="rows"
+            translation="[80, 950]"
+            clippingRect="[-40, -30, 1920, 1200]"
+            itemComponentName="PosterItem"
+            numRows="3"
+            itemSize="[1840, 450]"
+            rowItemSize="[[220, 330]]"
+            rowItemSpacing="[[24, 0]]"
+            itemSpacing="[0, 10]"
+            showRowLabel="[true]"
+            rowLabelOffset="[[0, 16]]"
+            rowLabelColor="0xE5E5E5FF"
+            rowFocusAnimationStyle="floatingFocus"
+            vertFocusAnimationStyle="fixedFocus"
+            drawFocusFeedback="false">
+            <Font role="rowLabelFont" uri="font:BoldSystemFontFile" size="32" />
+        </RowList>
+
+        <!-- Faixa superior sólida quando as fileiras sobem -->
+        <Rectangle id="topShade" width="1920" height="120" color="0x0B0B0BFF" opacity="0" />
+        <Label id="logo" text="GRAVITY" translation="[80, 38]" color="0xE50914FF">
+            <Font role="font" uri="font:BoldSystemFontFile" size="52" />
+        </Label>
+        <TopMenu id="menu" translation="[430, 52]" />
+
+        <Label id="emptyLabel" visible="false" translation="[160, 480]" width="1600" horizAlign="center" wrap="true" color="0xB3B3B3FF"
+            text="Nenhum conteúdo encontrado no servidor.">
+            <Font role="font" uri="font:SystemFontFile" size="34" />
+        </Label>
+
+        <LoadingIndicator id="loading" visible="false" />
+        <ErrorView id="errorView" visible="false" />
+
+        <Animation id="toRowsAnim" duration="0.35" easeFunction="outCubic">
+            <Vector2DFieldInterpolator key="[0.0, 1.0]" keyValue="[[80, 950], [80, 150]]" fieldToInterp="rows.translation" />
+            <FloatFieldInterpolator key="[0.0, 1.0]" keyValue="[1.0, 0.0]" fieldToInterp="hero.opacity" />
+            <FloatFieldInterpolator key="[0.0, 1.0]" keyValue="[0.0, 0.82]" fieldToInterp="dim.opacity" />
+            <FloatFieldInterpolator key="[0.0, 1.0]" keyValue="[0.0, 1.0]" fieldToInterp="topShade.opacity" />
+        </Animation>
+        <Animation id="toBannerAnim" duration="0.35" easeFunction="outCubic">
+            <Vector2DFieldInterpolator key="[0.0, 1.0]" keyValue="[[80, 150], [80, 950]]" fieldToInterp="rows.translation" />
+            <FloatFieldInterpolator key="[0.0, 1.0]" keyValue="[0.0, 1.0]" fieldToInterp="hero.opacity" />
+            <FloatFieldInterpolator key="[0.0, 1.0]" keyValue="[0.82, 0.0]" fieldToInterp="dim.opacity" />
+            <FloatFieldInterpolator key="[0.0, 1.0]" keyValue="[1.0, 0.0]" fieldToInterp="topShade.opacity" />
+        </Animation>
+        <Animation id="fadeToA" duration="0.6" easeFunction="linear">
+            <FloatFieldInterpolator key="[0.0, 1.0]" keyValue="[0.0, 1.0]" fieldToInterp="bgA.opacity" />
+            <FloatFieldInterpolator key="[0.0, 1.0]" keyValue="[1.0, 0.0]" fieldToInterp="bgB.opacity" />
+        </Animation>
+        <Animation id="fadeToB" duration="0.6" easeFunction="linear">
+            <FloatFieldInterpolator key="[0.0, 1.0]" keyValue="[1.0, 0.0]" fieldToInterp="bgA.opacity" />
+            <FloatFieldInterpolator key="[0.0, 1.0]" keyValue="[0.0, 1.0]" fieldToInterp="bgB.opacity" />
+        </Animation>
+    </children>
+</component>

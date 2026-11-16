@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+  Detalhes de série/novela: informações, botão Assistir/Continuar,
+  abas de temporada e lista de episódios com progresso.
+  params.item = MediaItem da série (id, kind "series" | "novela").
+-->
+<component name="SeriesDetailsScreen" extends="BaseScreen">
+    <script type="text/brightscript" uri="pkg:/components/screens/SeriesDetailsScreen.brs" />
+    <script type="text/brightscript" uri="pkg:/components/lib/Utils.brs" />
+    <script type="text/brightscript" uri="pkg:/components/lib/Storage.brs" />
+    <script type="text/brightscript" uri="pkg:/components/lib/Ui.brs" />
+    <script type="text/brightscript" uri="pkg:/components/lib/Content.brs" />
+
+    <children>
+        <Rectangle width="1920" height="1080" color="0x0B0B0BFF" />
+        <Poster id="backdrop" width="1920" height="1080" loadWidth="1280" loadHeight="720" loadDisplayMode="scaleToZoom" />
+        <Poster uri="pkg:/images/gradient_left.png" width="1500" height="1080" />
+        <Poster uri="pkg:/images/gradient_bottom.png" width="1920" height="760" translation="[0, 320]" />
+        <Rectangle id="dim" width="1920" height="1080" color="0x0B0B0BFF" opacity="0.25" />
+
+        <Group id="body">
+            <Label id="kindLabel" translation="[100, 90]" color="0xE50914FF">
+                <Font role="font" uri="font:BoldSystemFontFile" size="28" />
+            </Label>
+            <Label id="titleLabel" translation="[100, 130]" width="1250" wrap="true" maxLines="2" color="0xFFFFFFFF">
+                <Font role="font" uri="font:BoldSystemFontFile" size="64" />
+            </Label>
+            <Group id="meta">
+                <Poster id="star" uri="pkg:/images/star.png" width="28" height="28" translation="[0, 4]" />
+                <Label id="ratingLabel" translation="[38, 0]" color="0xFFFFFFFF">
+                    <Font role="font" uri="font:BoldSystemFontFile" size="30" />
+                </Label>
+                <Label id="metaLabel" color="0xD0D0D0FF">
+                    <Font role="font" uri="font:SystemFontFile" size="30" />
+                </Label>
+            </Group>
+            <Label id="genresLabel" width="1250" color="0xD0D0D0FF">
+                <Font role="font" uri="font:SystemFontFile" size="28" />
+            </Label>
+            <Label id="overviewLabel" width="1150" wrap="true" maxLines="3" lineSpacing="4" color="0xE0E0E0FF">
+                <Font role="font" uri="font:SystemFontFile" size="30" />
+            </Label>
+            <Label id="castLabel" width="1250" wrap="true" maxLines="1" color="0xA0A0A0FF">
+                <Font role="font" uri="font:SystemFontFile" size="26" />
+            </Label>
+
+            <ActionButton id="playBtn" text="Assistir" iconUri="pkg:/images/play.png" variant="primary" autoWidth="true" height="76" />
+
+            <TopMenu id="seasons" />
+            <Label id="seasonStatus" color="0x808080FF">
+                <Font role="font" uri="font:SystemFontFile" size="28" />
+            </Label>
+            <MarkupGrid id="episodes"
+                itemComponentName="EpisodeItem"
+                numColumns="1"
+                numRows="5"
+                itemSize="[1720, 190]"
+                itemSpacing="[0, 16]"
+                vertFocusAnimationStyle="floatingFocus"
+                drawFocusFeedback="false" />
+        </Group>
+
+        <LoadingIndicator id="loading" visible="false" />
+        <ErrorView id="errorView" visible="false" />
+        <Timer id="seasonTimer" duration="0.45" repeat="false" />
+
+        <Animation id="scrollAnim" duration="0.3" easeFunction="outCubic">
+            <Vector2DFieldInterpolator id="scrollInterp" key="[0.0, 1.0]" keyValue="[[0, 0], [0, 0]]" fieldToInterp="body.translation" />
+        </Animation>
+    </children>
+</component>
