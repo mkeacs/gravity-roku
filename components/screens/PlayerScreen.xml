@@ -28,5 +28,6 @@
         <Timer id="saveTimer" duration="10" repeat="true" />
         <Timer id="pingTimer" duration="30" repeat="true" />
         <Timer id="hintTimer" duration="5" repeat="false" />
+        <Timer id="diagTimer" duration="1" repeat="true" />
     </children>
 </component>

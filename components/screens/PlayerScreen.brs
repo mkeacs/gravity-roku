@@ -19,6 +19,8 @@ sub init()
     m.saveTimer = m.top.findNode("saveTimer")
     m.pingTimer = m.top.findNode("pingTimer")
     m.hintTimer = m.top.findNode("hintTimer")
+    m.diagTimer = m.top.findNode("diagTimer")
+    m.diagTimer.observeField("fire", "onDiagTimer")
 
     m.video.notificationInterval = 1
     m.video.observeField("state", "onVideoState")
@@ -43,6 +45,10 @@ sub init()
     m.seriesTitle = ""
     m.retryPosition = 0
     m.playStarted = false
+    m.proxy = invalid
+    m.prepared = invalid
+    m.resumeAt = 0
+    m.urlSet = false
 end sub
 
 sub onLifecycle(event as Object)
@@ -89,10 +95,15 @@ sub startPlayback(id as String, startOver as Boolean)
     m.audioMeta = []
     m.saveTimer.control = "stop"
     m.pingTimer.control = "stop"
+    stopProxy()
+    m.prepared = invalid
+    m.urlSet = false
     m.errorView.visible = false
     m.nextOverlay.callFunc("cancelCountdown", {})
     m.loading.text = ""
     m.loading.visible = true
+    m.diagTicks = 0
+    m.diagTimer.control = "start"
     m.top.setFocus(true)
     Api_run("playback.prepare", { id: id, connectionId: m.connectionId }, "onPrepared")
 end sub
@@ -115,15 +126,71 @@ sub onPrepared(event as Object)
     pr = d.progress
     if not m.startOver and Utils_isAA(pr)
         if not pr.completed and pr.position > 10 then resume = pr.position
-        if pr.duration > 0 and resume > pr.duration - 30 then resume = 0
+        ' Já passou de 90% (ou faltam menos de 30 s): conta como assistido, começa do início
+        if pr.duration > 0 and (resume > pr.duration - 30 or resume >= pr.duration * 0.9) then resume = 0
     end if
     if m.retryPosition > 0
         resume = m.retryPosition
         m.retryPosition = 0
     end if
+    m.prepared = d
+    m.resumeAt = resume
 
+    ' O /api/stream do Gravity corta as respostas; o proxy local entrega o
+    ' arquivo inteiro ao player (ver api/StreamProxy.xml).
+    if d.stream.format = "mp4" and LCase(Left(d.stream.url, 4)) = "http"
+        startProxy(d.stream)
+    else
+        playUrl(d.stream.url)
+    end if
+end sub
+
+sub startProxy(stream as Object)
+    stopProxy()
+    m.proxy = CreateObject("roSGNode", "StreamProxy")
+    if m.proxy = invalid
+        playUrl(stream.url)
+        return
+    end if
+    m.proxy.upstreamUrl = stream.url
+    if Utils_isArray(stream.headers) then m.proxy.headers = stream.headers
+    m.proxy.observeField("proxyState", "onProxyState")
+    m.proxy.control = "RUN"
+end sub
+
+sub onProxyState(event as Object)
+    state = event.getData()
+    if m.prepared = invalid or m.proxy = invalid then return
+    if m.urlSet then return
+    if state = "ready"
+        playUrl(m.proxy.localUrl)
+    else if state = "failed"
+        Utils_log("proxy indisponível (" + m.proxy.errorText + "); tocando direto do servidor")
+        playDirect()
+    end if
+end sub
+
+sub playDirect()
+    if m.prepared = invalid or m.urlSet then return
+    url = m.prepared.stream.url
+    stopProxy()
+    playUrl(url)
+end sub
+
+sub stopProxy()
+    if m.proxy <> invalid
+        m.proxy.unobserveField("proxyState")
+        m.proxy.quit = true
+        m.proxy = invalid
+    end if
+end sub
+
+sub playUrl(url as String)
+    m.urlSet = true
+    d = m.prepared
+    resume = m.resumeAt
     content = CreateObject("roSGNode", "ContentNode")
-    content.url = d.stream.url
+    content.url = url
     content.streamFormat = d.stream.format
     content.title = displayTitle()
     if Utils_isArray(d.stream.headers) and d.stream.headers.Count() > 0 then content.HttpHeaders = d.stream.headers
@@ -208,6 +275,7 @@ sub onVideoState(event as Object)
     Utils_log("video state: " + state)
     if state = "playing"
         m.loading.visible = false
+        m.diagTimer.control = "stop"
         if not m.playStarted
             m.playStarted = true
             m.saveTimer.control = "start"
@@ -222,6 +290,14 @@ sub onVideoState(event as Object)
         if detail <> "" or code <> "" then msg = msg + chr(10) + "(" + detail + " " + code + ")"
         showError(msg)
     else if state = "finished"
+        if m.errorView.visible then return
+        ' "finished" muito antes do fim = conexão interrompida, não fim do vídeo
+        dur = currentDuration()
+        if dur > 0 and m.lastPosition < dur * 0.9 and m.lastPosition < dur - 120
+            Utils_log("finished prematuro em " + m.lastPosition.ToStr() + "s de " + dur.ToStr() + "s")
+            showError("A reprodução foi interrompida antes do fim. Verifique a conexão com o servidor e tente de novo.")
+            return
+        end if
         onFinished()
     end if
 end sub
@@ -281,6 +357,7 @@ end sub
 
 sub onNextResult(event as Object)
     result = event.getData()
+    if m.errorView.visible then return
     if result = "play" and m.nextEpisode <> invalid
         ep = m.nextEpisode
         m.video.control = "stop"
@@ -401,15 +478,47 @@ sub showHint()
     m.hintTimer.control = "start"
 end sub
 
+' Se o carregamento demora, mostra o que está acontecendo (ajuda a diagnosticar pela TV)
+sub onDiagTimer()
+    if not m.loading.visible
+        m.diagTimer.control = "stop"
+        return
+    end if
+    m.diagTicks = m.diagTicks + 1
+    ' Rede de segurança: proxy não respondeu em 20 s -> toca direto do servidor
+    if m.diagTicks = 20 and not m.urlSet and m.prepared <> invalid
+        Utils_log("proxy não ficou pronto em 20 s; tocando direto do servidor")
+        playDirect()
+    end if
+    if m.diagTicks < 6 then return
+    lines = "Carregando há " + m.diagTicks.ToStr() + " s"
+    lines = lines + chr(10) + "player: " + Utils_toStr(m.video.state)
+    bs = m.video.bufferingStatus
+    if Utils_isAA(bs) and bs.percentage <> invalid then lines = lines + " (buffer " + Utils_toStr(bs.percentage) + "%)"
+    if Utils_toStr(m.video.errorMsg) <> "" then lines = lines + " | " + Utils_toStr(m.video.errorMsg)
+    if m.proxy <> invalid
+        lines = lines + chr(10) + Utils_toStr(m.proxy.status)
+        if Utils_toStr(m.proxy.errorText) <> "" then lines = lines + " | " + m.proxy.errorText
+    else if m.prepared <> invalid
+        lines = lines + chr(10) + "sem proxy (direto do servidor)"
+    end if
+    m.loading.text = lines
+end sub
+
 sub onHintTimer()
     m.hint.visible = false
 end sub
 
 sub showError(msg as String)
     m.loading.visible = false
+    m.diagTimer.control = "stop"
     m.saveTimer.control = "stop"
     m.pingTimer.control = "stop"
     if m.lastPosition > 0 then m.retryPosition = m.lastPosition
+    ' Nada pode ficar com o foco por trás da tela de erro
+    m.nextOverlay.callFunc("cancelCountdown", {})
+    m.trackMenu.visible = false
+    stopProxy()
     m.video.control = "stop"
     m.errorView.title = "Erro na reprodução"
     m.errorView.message = msg
@@ -442,7 +551,9 @@ sub closeSession()
     m.saveTimer.control = "stop"
     m.pingTimer.control = "stop"
     m.hintTimer.control = "stop"
+    m.diagTimer.control = "stop"
     m.nextOverlay.callFunc("cancelCountdown", {})
+    stopProxy()
     if m.playStarted and m.item <> invalid
         Api_background("playback.stop", {
             id: m.currentId

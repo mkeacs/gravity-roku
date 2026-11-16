@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+  StreamProxy: servidor HTTP local (127.0.0.1) entre o Video e o Gravity.
+
+  Por quê: o /api/stream do Gravity nunca entrega o arquivo inteiro. Sem Range
+  devolve só ~4 MB e, com "bytes=N-", corta em 20 MB e fecha a conexão. O
+  player da Roku entende isso como fim do arquivo ("malformed data -5").
+  O proxy atende o pedido do player por completo, buscando o arquivo no
+  servidor em pedaços com Range fechado.
+
+  Uso:
+    proxy.upstreamUrl = "http://servidor/api/stream/123?connectionId=..."
+    proxy.headers = ["Cookie: app_session_id=..."]
+    proxy.observeField("proxyState", "onProxyState")   ' "ready" | "failed"
+    (não usar "state": é um campo próprio de toda Task)
+    proxy.control = "RUN"
+    ... url do Video = proxy.localUrl
+    proxy.quit = true   ' ao sair do player
+-->
+<component name="StreamProxy" extends="Task">
+    <interface>
+        <field id="upstreamUrl" type="string" />
+        <field id="headers" type="array" />
+        <field id="proxyState" type="string" value="idle" />
+        <field id="localUrl" type="string" />
+        <field id="errorText" type="string" />
+        <field id="status" type="string" />
+        <field id="quit" type="boolean" alwaysNotify="true" />
+    </interface>
+
+    <script type="text/brightscript" uri="pkg:/components/api/StreamProxy.brs" />
+    <script type="text/brightscript" uri="pkg:/components/lib/Utils.brs" />
+</component>

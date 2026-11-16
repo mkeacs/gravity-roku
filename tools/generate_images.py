@@ -52,19 +52,102 @@ def save(img, name):
     print("ok", name, img.size)
 
 
-def channel_icon(w, h, name):
-    img = Image.new("RGBA", (w, h), (20, 20, 20, 255))
+def radial(size, center, radius, inner, outer, power=1.0):
+    """Gradiente radial de inner (centro) para outer (borda do raio)."""
+    w, h = size
+    img = Image.new("RGBA", size)
+    px = img.load()
+    cx, cy = center
+    for y in range(h):
+        for x in range(w):
+            t = min(1.0, math.hypot(x - cx, y - cy) / radius) ** power
+            px[x, y] = tuple(int(inner[i] + (outer[i] - inner[i]) * t) for i in range(4))
+    return img
+
+
+def emblem(d):
+    """Planeta vermelho com anel em órbita e o símbolo de play. d = lado em pixels."""
+    S = 4  # supersampling
+    D = d * S
+    c = D / 2
+    r = D * 0.30
+    tilt = -18
+
+    # Planeta: esfera com luz no canto superior esquerdo
+    sphere = radial((D, D), (c - r * 0.45, c - r * 0.5), r * 1.9,
+                    (255, 92, 82, 255), (120, 0, 8, 255), power=0.9)
+    mask = Image.new("L", (D, D), 0)
+    ImageDraw.Draw(mask).ellipse([c - r, c - r, c + r, c + r], fill=255)
+    planet = Image.new("RGBA", (D, D))
+    planet.paste(sphere, (0, 0), mask)
+
+    # Play branco no centro do planeta
+    pd = ImageDraw.Draw(planet)
+    t = r * 0.42
+    pd.polygon([(c - t * 0.62, c - t), (c - t * 0.62, c + t), (c + t * 0.95, c)], fill=(255, 255, 255, 255))
+
+    # Anel (elipse inclinada); a metade de baixo passa na frente do planeta
+    ring = Image.new("RGBA", (D, D))
+    rd = ImageDraw.Draw(ring)
+    rx, ry = D * 0.47, D * 0.13
+    rd.ellipse([c - rx, c - ry, c + rx, c + ry], outline=(255, 255, 255, 235), width=int(D * 0.022))
+    # Lua no anel
+    mx, my = c + rx * math.cos(math.radians(30)), c + ry * math.sin(math.radians(30))
+    mr = D * 0.035
+    rd.ellipse([mx - mr, my - mr, mx + mr, my + mr], fill=(255, 255, 255, 255))
+    front_mask = Image.new("L", (D, D), 0)
+    ImageDraw.Draw(front_mask).rectangle([0, c, D, D], fill=255)
+    ring = ring.rotate(tilt, resample=Image.BICUBIC, center=(c, c))
+    front_mask = front_mask.rotate(tilt, resample=Image.BICUBIC, center=(c, c))
+    back = ring.copy()
+    back.putalpha(Image.eval(ring.getchannel("A"), lambda a: int(a * 0.55)))
+    front = Image.new("RGBA", (D, D))
+    front.paste(ring, (0, 0), front_mask)
+
+    # Brilho suave atrás de tudo
+    glow = radial((D, D), (c, c), D * 0.5, (229, 9, 20, 90), (229, 9, 20, 0), power=1.4)
+
+    out = glow
+    out = Image.alpha_composite(out, back)
+    out = Image.alpha_composite(out, planet)
+    out = Image.alpha_composite(out, front)
+    return out.resize((d, d), Image.LANCZOS)
+
+
+def text_fit(img, text, box_w, box_h, top, color):
     draw = ImageDraw.Draw(img)
-    bar = max(4, h // 30)
-    draw.rectangle([0, h - bar, w, h], fill=RED)
-    wordmark(img, "GRAVITY", 0.78)
-    save(img, name)
+    size = 8
+    while True:
+        b = draw.textbbox((0, 0), text, font=font(size + 2))
+        if b[2] - b[0] > box_w or b[3] - b[1] > box_h:
+            break
+        size += 2
+    f = font(size)
+    b = draw.textbbox((0, 0), text, font=f)
+    w = img.size[0]
+    draw.text(((w - (b[2] - b[0])) / 2 - b[0], top - b[1]), text, font=f, fill=color)
+
+
+def background(w, h):
+    return radial((w, h), (w / 2, h * 0.42), max(w, h) * 0.75,
+                  (52, 8, 12, 255), (8, 8, 8, 255), power=0.8)
+
+
+def channel_icon(w, h, name):
+    """Ícone da tela inicial da Roku: emblema + nome."""
+    img = background(w, h)
+    side = int(h * 0.66)
+    img.alpha_composite(emblem(side), (int((w - side) / 2), int(h * 0.04)))
+    text_fit(img, "GRAVITY", w * 0.62, h * 0.17, h * 0.73, (255, 255, 255, 255))
+    save(img.convert("RGB"), name)
 
 
 def splash(w, h, name):
-    img = Image.new("RGBA", (w, h), BG)
-    wordmark(img, "GRAVITY", 0.42)
-    save(img, name)
+    img = background(w, h)
+    side = int(h * 0.42)
+    img.alpha_composite(emblem(side), (int((w - side) / 2), int(h * 0.20)))
+    text_fit(img, "GRAVITY", w * 0.30, h * 0.09, h * 0.66, (255, 255, 255, 255))
+    save(img.convert("RGB"), name)
 
 
 def gradient(w, h, direction, max_alpha, name, power=1.6):

@@ -9,7 +9,7 @@
 
     <children>
         <BusySpinner id="spinner" translation="[912, 462]" spinInterval="1.0" />
-        <Label id="label" translation="[160, 580]" width="1600" horizAlign="center" color="0xB3B3B3FF">
+        <Label id="label" translation="[160, 580]" width="1600" horizAlign="center" wrap="true" maxLines="6" color="0xB3B3B3FF">
             <Font role="font" uri="font:SystemFontFile" size="28" />
         </Label>
     </children>
